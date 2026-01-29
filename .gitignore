@@ -1,0 +1,92 @@
+# Node.js
+node_modules/
+npm-debug.log
+npm-debug.log.*
+yarn-debug.log
+yarn-error.log
+yarn-error.log.*
+.npm
+.eslintcache
+.node_repl_history
+*.tgz
+.yarn-integrity
+.env
+.env.local
+.env.*.local
+
+# React Native
+.watchmanconfig
+.flowconfig
+.gradle
+.idea
+.vscode
+*.swp
+*.swo
+*~
+.DS_Store
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+web-build/
+
+# React Native Android
+android/.gradle
+android/.idea
+android/app/debug
+android/app/release
+android/build
+android/captures
+android/externalNativeBuild
+android/intermediates
+android/lint-results*.xml
+android/lint-results*.html
+android/lint-baseline.xml
+android/local.properties
+android/*.iml
+
+# React Native iOS
+ios/Pods
+ios/Podfile.lock
+ios/.xcode.env
+ios/.xcode.env.local
+Pods/
+Podfile.lock
+*.pbxuser
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcshareddata/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Build files
+build/
+dist/
+coverage/
+.cache/
+
+# Package managers
+package-lock.json
+yarn.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Logs
+logs
+*.log
