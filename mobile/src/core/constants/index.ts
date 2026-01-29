@@ -13,6 +13,7 @@ export const API_ENDPOINTS = {
     },
     VERIFICATION: {
         STATUS: '/v1/verification/status',
+        SUBMISSIONS: '/v1/verification/submissions',
     },
 };
 

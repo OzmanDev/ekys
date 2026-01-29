@@ -124,7 +124,7 @@ describe('POST /v1/onboarding/submit', () => {
     expect(res2.body.message).toBe('Onboarding already submitted');
   });
 
-  it('should return 400 when submitting duplicate document type', async () => {
+  it('should return 409 when submitting duplicate document type', async () => {
     const token = await getAccessToken();
 
     const res1 = await request(app)
@@ -139,9 +139,9 @@ describe('POST /v1/onboarding/submit', () => {
       .set('Authorization', `Bearer ${token}`)
       .send(validSubmission);
 
-    expect(res2.status).toBe(400);
-    expect(res2.body.error.code).toBe('VALIDATION_ERROR');
-    expect(res2.body.error.details.fieldErrors['document.type']).toBe(
+    expect(res2.status).toBe(409);
+    expect(res2.body.error.code).toBe('DUPLICATE_DOCUMENT_TYPE');
+    expect(res2.body.error.message).toBe(
       'A document with this type has already been submitted'
     );
   });

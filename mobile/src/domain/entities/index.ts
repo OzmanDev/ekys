@@ -11,3 +11,4 @@ export {
   EMPTY_DRAFT,
 } from './Onboarding';
 export type { VerificationStatusType, VerificationStatus } from './Verification';
+export type { Submission, SubmissionsResponse } from './Submission';

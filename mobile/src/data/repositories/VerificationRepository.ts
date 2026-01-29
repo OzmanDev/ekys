@@ -1,4 +1,4 @@
-import { VerificationStatus } from '../../domain/entities';
+import { VerificationStatus, SubmissionsResponse } from '../../domain/entities';
 import { IVerificationRepository } from './abstract';
 import { RemoteDataSource } from '../datasources/RemoteDataSource';
 
@@ -7,5 +7,13 @@ export class VerificationRepository implements IVerificationRepository {
 
     async getStatus(): Promise<VerificationStatus> {
         return this.remoteDataSource.getVerificationStatus();
+    }
+
+    async getSubmissions(): Promise<SubmissionsResponse> {
+        return this.remoteDataSource.getSubmissions();
+    }
+
+    async updateStatus(status: string, reasons?: string[]): Promise<VerificationStatus> {
+        return this.remoteDataSource.updateVerificationStatus(status, reasons);
     }
 }

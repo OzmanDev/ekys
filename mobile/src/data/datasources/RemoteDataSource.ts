@@ -1,4 +1,4 @@
-import { AuthTokens, LoginCredentials, User, VerificationStatus, OnboardingDraft } from '../../domain/entities';
+import { AuthTokens, LoginCredentials, User, VerificationStatus, OnboardingDraft, SubmissionsResponse } from '../../domain/entities';
 import { ApiError, ApiErrorResponse } from '../../core/error';
 import { API_BASE_URL, API_ENDPOINTS } from '../../core/constants';
 
@@ -116,6 +116,24 @@ export class RemoteDataSource {
     async getVerificationStatus(): Promise<VerificationStatus> {
         const response = await authenticatedFetch(
             `${API_BASE_URL}${API_ENDPOINTS.VERIFICATION.STATUS}`
+        );
+        return handleResponse<VerificationStatus>(response);
+    }
+
+    async getSubmissions(): Promise<SubmissionsResponse> {
+        const response = await authenticatedFetch(
+            `${API_BASE_URL}${API_ENDPOINTS.VERIFICATION.SUBMISSIONS}`
+        );
+        return handleResponse<SubmissionsResponse>(response);
+    }
+
+    async updateVerificationStatus(status: string, reasons?: string[]): Promise<VerificationStatus> {
+        const response = await authenticatedFetch(
+            `${API_BASE_URL}${API_ENDPOINTS.VERIFICATION.STATUS}`,
+            {
+                method: 'PUT',
+                body: JSON.stringify({ status, reasons: reasons || [] }),
+            }
         );
         return handleResponse<VerificationStatus>(response);
     }

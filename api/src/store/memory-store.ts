@@ -108,6 +108,10 @@ class MemoryStore {
     return submissions.some((s) => s.document.type === documentType);
   }
 
+  getSubmissions(userId: string): OnboardingSubmission[] {
+    return this.submissions.get(userId) || [];
+  }
+
   // Reset (for testing)
   reset(): void {
     this.users.clear();

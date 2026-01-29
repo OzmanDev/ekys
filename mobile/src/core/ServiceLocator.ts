@@ -6,6 +6,8 @@ import {
     createRestoreSessionUseCase,
     createSubmitOnboardingUseCase,
     createFetchVerificationUseCase,
+    createFetchSubmissionsUseCase,
+    createUpdateVerificationStatusUseCase,
 } from '../domain/usecases';
 
 let _instance: ServiceLocator | null = null;
@@ -21,6 +23,8 @@ export class ServiceLocator {
     public restoreSessionUseCase: ReturnType<typeof createRestoreSessionUseCase>;
     public submitOnboardingUseCase: ReturnType<typeof createSubmitOnboardingUseCase>;
     public fetchVerificationUseCase: ReturnType<typeof createFetchVerificationUseCase>;
+    public fetchSubmissionsUseCase: ReturnType<typeof createFetchSubmissionsUseCase>;
+    public updateVerificationStatusUseCase: ReturnType<typeof createUpdateVerificationStatusUseCase>;
 
     constructor() {
         // Initialize datasources
@@ -37,6 +41,8 @@ export class ServiceLocator {
         this.restoreSessionUseCase = createRestoreSessionUseCase(this.authRepository);
         this.submitOnboardingUseCase = createSubmitOnboardingUseCase(this.onboardingRepository);
         this.fetchVerificationUseCase = createFetchVerificationUseCase(this.verificationRepository);
+        this.fetchSubmissionsUseCase = createFetchSubmissionsUseCase(this.verificationRepository);
+        this.updateVerificationStatusUseCase = createUpdateVerificationStatusUseCase(this.verificationRepository);
     }
 
     static getInstance(): ServiceLocator {

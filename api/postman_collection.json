@@ -192,6 +192,57 @@
             "method": "GET",
             "url": "{{baseUrl}}/v1/verification/status"
           }
+        },
+        {
+          "name": "Submissions",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/verification/submissions",
+            "description": "Get user's submission history with verification status"
+          }
+        },
+        {
+          "name": "Update Status",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"APPROVED\",\n  \"reasons\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/v1/verification/status",
+            "description": "Update verification status (APPROVED, REJECTED, MANUAL_REVIEW, IN_PROGRESS, NOT_STARTED)"
+          }
         }
       ]
     }

@@ -60,9 +60,7 @@ export async function submit(req: AuthenticatedRequest, res: Response): Promise<
   }
 
   if (store.hasSubmissionWithDocumentType(userId, document.type)) {
-    throw new AppError('VALIDATION_ERROR', 'Invalid input', 400, {
-      fieldErrors: { 'document.type': 'A document with this type has already been submitted' },
-    });
+    throw new AppError('DUPLICATE_DOCUMENT_TYPE', 'A document with this type has already been submitted', 409);
   }
 
   store.saveSubmission({
